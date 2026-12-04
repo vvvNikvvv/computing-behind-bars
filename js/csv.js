@@ -2,6 +2,7 @@
 // Returns an array of objects keyed by the header row.
 
 function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, ""); // Excel saves CSVs with a byte-order mark that would corrupt the first column name
   const rows = [];
   let row = [], field = "", inQuotes = false;
   for (let i = 0; i < text.length; i++) {

@@ -19,8 +19,7 @@ The site reads two files: `data/programs.csv` and `data/sources.csv`. Keep the c
 | `credential` | yes | e.g. `Associate degree`, `Bachelor's degree`, `Certificate`, `None` | |
 | `credential_field` | yes | `Computing`, `Non-computing`, `None` | Is the credential itself in a computing field? A CS course inside a sociology BA is `Non-computing`. |
 | `description` | yes | 1–3 neutral sentences | Describe, don't evaluate. |
-| `source_title` | yes | text | Shown as the link text. |
-| `source_url` | yes | full URL | The page that supports this record. Add it to `sources.csv` too. |
+| `source_ids` | yes | source IDs from `sources.csv`, separated by `;`, e.g. `S03` or `S03; S07` | The sources that support this record. Add the source to `sources.csv` first. The popup's link text and URL come from that file, and the resource list shows which records cite each source. |
 | `last_verified` | yes | `YYYY-MM-DD` | The date a team member last checked the source. |
 | `verification_status` | yes | `verified`, `pending`, `historical`, `example` | `pending` rows are hidden by default. Delete every `example` row before the final submission. |
 
@@ -34,11 +33,23 @@ The site reads two files: `data/programs.csv` and `data/sources.csv`. Keep the c
 | `date` | Publication date, or the year. Use `n.d.` if there is none. |
 | `url` | Full link. |
 | `category` | Groups the list on the site, e.g. `Program directory`, `University program page`, `Government / policy`, `Academic research`, `News`. |
-| `used_for` | What on the site this source supports, e.g. `CA-001 record; History timeline (2023)`. |
+| `used_for` | What *else* on the site this source supports, e.g. `History timeline (2023)`. Program records that cite it through `source_ids` are listed automatically, so don't repeat them here. Leave empty if it only supports program records. |
 | `notes` | Known limitations of the source, if any. |
+
+## Checking the data
+
+Run this from the repo folder after every edit:
+
+```bash
+python3 scripts/check_data.py
+```
+
+It checks both files against this page: missing columns or values, values that are not on the allowed lists (including capitalization), duplicate IDs, coordinates that are not in the row's state, dates that a spreadsheet reformatted, source IDs that are not in `sources.csv`, and one facility spelled two ways. **Errors** must be fixed; **warnings** are worth a look but can be fine. Add `--final` before submitting: example rows then count as errors and fewer than 10 sources is an error.
+
+The same check runs on GitHub after every push that changes `data/`. A red ✗ next to the commit means it found an error; click it to see which row.
 
 ## Editing the data in Google Sheets
 
 1. Import the CSV into a Google Sheet (File → Import), edit it there, then go to File → Download → CSV.
 2. Replace the file in `data/` and commit it.
-3. Check that your spreadsheet tool didn't rename columns or reformat dates.
+3. Run `python3 scripts/check_data.py`. It catches renamed columns and reformatted dates.

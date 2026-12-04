@@ -1,0 +1,20 @@
+# Runs scripts/check_data.py whenever the data or the checker changes.
+# A red X on the commit means a data error; click "Details" to see which row.
+name: Check data
+
+on:
+  push:
+    paths: ["data/**", "scripts/check_data.py", ".github/workflows/check-data.yml"]
+  pull_request:
+    paths: ["data/**", "scripts/check_data.py", ".github/workflows/check-data.yml"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/check_data.py

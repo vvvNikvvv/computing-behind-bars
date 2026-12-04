@@ -42,19 +42,31 @@ data/sources.csv    Resource list
 data/us-states.geojson  U.S. state outlines for the base map (U.S. Census Bureau via us-atlas, ISC license)
 docs/data-dictionary.md   Column definitions and allowed values
 js/site.js          Shared header and footer (maintenance note and AI disclosure live here)
-js/map.js           Map, filters, and table
+js/map.js           Map, filters, summary panel, table, and shareable URLs
 js/csv.js           CSV loader
 js/sources.js       Renders the resource list
+scripts/check_data.py  Checks data/*.csv against the data dictionary (python3 scripts/check_data.py)
+.github/workflows/  Runs the data check on GitHub after each push
 css/style.css       Styles
 vendor/leaflet/     Leaflet map library (BSD-2-Clause)
 ```
 
 ## Adding or updating a program
 
-1. Add a row to `data/programs.csv` following `docs/data-dictionary.md`.
-2. Add its source to `data/sources.csv`.
-3. Run the site locally and check that the marker appears and the popup is correct.
-4. Update `lastUpdated` in `js/site.js`, then commit.
+1. Add its source to `data/sources.csv` if it isn't there yet, with the next free ID (`S01`, `S02`, …).
+2. Add a row to `data/programs.csv` following `docs/data-dictionary.md`. Put the source ID(s) in `source_ids`.
+3. Run `python3 scripts/check_data.py` and fix any errors.
+4. Run the site locally and check that the marker appears and the popup is correct.
+5. Update `lastUpdated` in `js/site.js`, then commit.
+
+## Linking to a view of the map
+
+The map keeps its filters and the open facility in the page address, so you can link to a specific view, for example from the History page:
+
+- `map.html?focus=CA-001` opens the facility for program `CA-001`.
+- `map.html?state=CA&type=Certificate` shows only certificates in California.
+
+Set up the view on the map, then click **Copy link to this view**. Sources can be linked as `sources.html#S03`.
 
 ## Deploying to GitHub Pages
 
@@ -84,6 +96,7 @@ Zachary
 
 ## Before final submission
 
+- [ ] `python3 scripts/check_data.py --final` reports 0 errors
 - [ ] All `example` rows deleted from `data/programs.csv` and `data/sources.csv`
 - [ ] No `[TODO` left anywhere: run `grep -rn "TODO" --include=*.html --include=*.js --include=*.md .`
 - [ ] At least 10 sources in `data/sources.csv`

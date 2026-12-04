@@ -25,17 +25,36 @@
     <fieldset><legend>Credential field</legend><div id="f-field"></div></fieldset>
     <fieldset><legend>Partner type</legend><div id="f-partner"></div></fieldset>
     <fieldset><legend>Status</legend><div id="f-status"></div></fieldset>
-    <div class="actions"><button type="button" id="reset-filters">Reset filters</button></div>
+    <div class="actions">
+      <button type="button" id="reset-filters">Reset filters</button>
+      <button type="button" id="copy-link" title="Copy a link to this exact view: filters and the open facility">Copy link to this view</button>
+    </div>
   </form>
 
   <div id="map" role="region" aria-label="Map of programs"></div>
   <p id="map-status" aria-live="polite">Loading programs…</p>
 
+  <section class="summary" aria-labelledby="summary-heading">
+    <h2 id="summary-heading">At a glance</h2>
+    <p class="muted">Counts for the programs shown above. They change with the filters.</p>
+    <div class="kpis" id="summary-kpis"></div>
+    <div class="breakdowns">
+      <div>
+        <h3>Programs by type</h3>
+        <div id="summary-type" class="bars"></div>
+      </div>
+      <div>
+        <h3>Is the credential in a computing field?</h3>
+        <div id="summary-field" class="bars"></div>
+      </div>
+    </div>
+  </section>
+
   <h2>Programs in this view</h2>
   <p class="muted">The same programs as the map, as a table. Select a facility name to locate it on the map.</p>
   <div class="table-wrap">
     <table id="program-table">
-      <thead><tr><th>Facility</th><th>State</th><th>Partner</th><th>Computing offering</th><th>Program type</th><th>Source</th></tr></thead>
+      <thead><tr><th>Facility</th><th>State</th><th>Partner</th><th>Computing offering</th><th>Program type</th><th>Sources</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
