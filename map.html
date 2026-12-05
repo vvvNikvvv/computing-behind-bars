@@ -25,6 +25,15 @@
     <fieldset><legend>Credential field</legend><div id="f-field"></div></fieldset>
     <fieldset><legend>Partner type</legend><div id="f-partner"></div></fieldset>
     <fieldset><legend>Status</legend><div id="f-status"></div></fieldset>
+    <fieldset>
+      <legend>Shade states by</legend>
+      <select id="f-shade" aria-label="Shade states by">
+        <option value="">Nothing (plain map)</option>
+        <option value="prisoners">People in state prison, 2023</option>
+        <option value="peps">Colleges approved for Pell in prison</option>
+      </select>
+      <p class="muted shade-note">Context from other datasets. Hover a state for its numbers.</p>
+    </fieldset>
     <div class="actions">
       <button type="button" id="reset-filters">Reset filters</button>
       <button type="button" id="copy-link" title="Copy a link to this exact view: filters and the open facility">Copy link to this view</button>
@@ -50,6 +59,22 @@
     </div>
   </section>
 
+  <details class="state-data">
+    <summary>State data: prison population, Pell-approved colleges, and programs shown</summary>
+    <p class="muted">People in state prison: Bureau of Justice Statistics, year-end 2023
+      (<a href="sources.html#S24">S24</a>). Colleges: institutions on the U.S. Department of Education's list of
+      approved Prison Education Programs, September 2026, counted in the state where the prison is
+      (<a href="sources.html#S25">S25</a>); approved programs may not yet be operating, and the list does not say
+      which subjects they teach. "Programs shown" are the computing programs matching your filters.
+      The rate counts documented programs only, so a low rate can mean few programs or few documented ones.</p>
+    <div class="table-wrap">
+      <table id="state-table">
+        <thead><tr><th>State</th><th class="num">People in state prison (2023)</th><th class="num">Colleges approved for Pell in prison</th><th class="num">Computing programs shown</th><th class="num">Per 100,000 people in prison</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+
   <h2>Programs in this view</h2>
   <p class="muted">The same programs as the map, as a table. Select a facility name to locate it on the map.</p>
   <div class="table-wrap">
@@ -62,8 +87,8 @@
   <h2>What the categories mean</h2>
   <dl>
     <dt><strong>Degree pathway</strong></dt><dd>Computing coursework that counts toward a degree. "Credential field" says whether the degree itself is in computing; a computing course inside a liberal arts degree is not a computer science degree.</dd>
-    <dt><strong>Certificate</strong></dt><dd>A structured, multi-course certificate program in a computing area.</dd>
-    <dt><strong>Standalone course</strong></dt><dd>One or more individual computing courses that are not part of a stated credential.</dd>
+    <dt><strong>Certificate</strong></dt><dd>A structured, multi-course certificate program in a computing area. This includes programs that lead to industry certifications rather than a college certificate, such as Persevere's full stack developer certification.</dd>
+    <dt><strong>Standalone course</strong></dt><dd>One or more individual computing courses that are not part of a stated credential. This includes year-long nonprofit coding programs, such as The Last Mile, whose sources describe no credential.</dd>
     <dt><strong>Other computing education</strong></dt><dd>Digital literacy, IT training, or related instruction.</dd>
   </dl>
   <p class="muted">A missing marker does not mean no program exists, only that we have not documented one. See <a href="sources.html">methodology</a>.</p>

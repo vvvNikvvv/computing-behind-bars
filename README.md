@@ -33,16 +33,19 @@ There is nothing to install or build. The site is plain HTML, CSS, and JavaScrip
 ```
 index.html          Home
 map.html            Interactive map, filters, and table
-history.html        Timeline
+history.html        Timeline and chart of program start years
 context.html        Context and research
 programs.html       Featured program profiles
 sources.html        Methodology, limitations, resource list (from data/sources.csv)
 data/programs.csv   Program dataset (one row per program)
 data/sources.csv    Resource list
+data/state-prisoners.csv  People in state prison by state, 2023 (BJS; map shading)
+data/approved-peps.csv    Colleges with approved Prison Education Programs (ED, Sept 2026; map shading)
 data/us-states.geojson  U.S. state outlines for the base map (U.S. Census Bureau via us-atlas, ISC license)
 docs/data-dictionary.md   Column definitions and allowed values
 js/site.js          Shared header and footer (maintenance note and AI disclosure live here)
-js/map.js           Map, filters, summary panel, table, and shareable URLs
+js/map.js           Map, filters, state shading, summary panel, tables, and shareable URLs
+js/history.js       Start-year chart on the History page
 js/csv.js           CSV loader
 js/sources.js       Renders the resource list
 scripts/check_data.py  Checks data/*.csv against the data dictionary (python3 scripts/check_data.py)
@@ -65,6 +68,7 @@ The map keeps its filters and the open facility in the page address, so you can 
 
 - `map.html?focus=CA-001` opens the facility for program `CA-001`.
 - `map.html?state=CA&type=Certificate` shows only certificates in California.
+- `map.html?shade=prisoners` (or `shade=peps`) shades the states by prison population (or by colleges approved for Pell in prison).
 
 Set up the view on the map, then click **Copy link to this view**. Sources can be linked as `sources.html#S03`.
 

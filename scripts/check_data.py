@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check data/programs.csv and data/sources.csv against docs/data-dictionary.md.
+"""Check the CSV files in data/ against docs/data-dictionary.md: programs.csv,
+sources.csv, and the two state-level map layers (state-prisoners.csv, approved-peps.csv).
 
 Usage (from the repo root):
     python3 scripts/check_data.py           # normal check
@@ -22,14 +23,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROGRAMS = ROOT / "data" / "programs.csv"
 SOURCES = ROOT / "data" / "sources.csv"
+PRISONERS = ROOT / "data" / "state-prisoners.csv"
+PEPS = ROOT / "data" / "approved-peps.csv"
 STATES_GEOJSON = ROOT / "data" / "us-states.geojson"
 
 PROGRAM_COLUMNS = [
     "id", "institution", "city", "state", "latitude", "longitude",
     "education_partner", "partner_type", "computing_offering", "program_type",
-    "credential", "credential_field", "description", "source_ids",
+    "credential", "credential_field", "description", "start_year", "source_ids",
     "last_verified", "verification_status",
 ]
+OPTIONAL_PROGRAM_COLUMNS = {"start_year"}  # may be left empty
+PRISONER_COLUMNS = ["state", "state_name", "prisoners_2023", "notes"]
+PEP_COLUMNS = ["opeid", "institution", "locations", "institution_state", "prison_state", "institution_type", "notes"]
 SOURCE_COLUMNS = ["id", "author_org", "title", "date", "url", "category", "used_for", "notes"]
 SOURCE_REQUIRED = ["id", "author_org", "title", "url", "category"]
 
@@ -219,7 +225,7 @@ def check_programs(report, final, sources):
     for line, p in rows:
         where = f"{rel}:{line}"
         for col in PROGRAM_COLUMNS:
-            if col in header and not p.get(col):
+            if col in header and col not in OPTIONAL_PROGRAM_COLUMNS and not p.get(col):
                 report.error(where, f"{col} is empty")
 
         pid = p.get("id", "")
@@ -267,6 +273,13 @@ def check_programs(report, final, sources):
             elif polys and st in STATE_NAMES:
                 found = state_at(lon, lat, polys)
                 if found is None:
+                    # The outlines are simplified, so a facility on a shoreline can fall just
+                    # outside. Accept it if a point about 2 km away is in the right state.
+                    d = 0.02
+                    near = {state_at(lon + dx, lat + dy, polys) for dx in (-d, 0, d) for dy in (-d, 0, d)}
+                    if STATE_NAMES[st] in near:
+                        found = STATE_NAMES[st]
+                if found is None:
                     report.warn(where, f"({lat}, {lon}) is not inside any state outline (in the water?). Check the coordinates")
                 elif found != STATE_NAMES[st]:
                     report.warn(where, f"({lat}, {lon}) is in {found}, but state is {st}")
@@ -285,6 +298,10 @@ def check_programs(report, final, sources):
             except ValueError:
                 report.error(where, f'last_verified "{lv}" must be a date written YYYY-MM-DD '
                                     "(spreadsheets sometimes reformat dates)")
+
+        sy = p.get("start_year", "")
+        if sy and not (re.fullmatch(r"\d{4}", sy) and 1950 <= int(sy) <= today.year):
+            report.error(where, f'start_year "{sy}" must be a four-digit year no later than {today.year} (or empty if unknown)')
 
         # Sources
         for sid in [s.strip() for s in p.get("source_ids", "").split(";") if s.strip()]:
@@ -341,6 +358,44 @@ def check_facilities(facilities, rel, report):
                             "Same facility? If so, use one name")
 
 
+def check_state_layers(report):
+    """The two state-level datasets drawn as map shading (see the data dictionary)."""
+    rel = PRISONERS.relative_to(ROOT)
+    header, rows = read_csv(PRISONERS, report)
+    check_header(header, PRISONER_COLUMNS, rel, report)
+    seen = set()
+    for line, r in rows:
+        where, st = f"{rel}:{line}", r.get("state", "")
+        if st not in STATE_NAMES:
+            report.error(where, f'state "{st}" is not a two-letter U.S. state code')
+        elif r.get("state_name") != STATE_NAMES[st]:
+            report.error(where, f'state_name "{r.get("state_name")}" should be "{STATE_NAMES[st]}" (the map matches on it)')
+        if st in seen:
+            report.error(where, f'state "{st}" appears more than once')
+        seen.add(st)
+        n = r.get("prisoners_2023", "")
+        if n and not re.fullmatch(r"\d+", n):
+            report.error(where, f'prisoners_2023 "{n}" must be a whole number with no commas')
+        if not n and not r.get("notes"):
+            report.warn(where, "prisoners_2023 is empty; say why in notes")
+
+    rel = PEPS.relative_to(ROOT)
+    header, rows = read_csv(PEPS, report)
+    check_header(header, PEP_COLUMNS, rel, report)
+    for line, r in rows:
+        where = f"{rel}:{line}"
+        for col in ("opeid", "institution", "institution_state", "prison_state"):
+            if col in header and not r.get(col):
+                report.error(where, f"{col} is empty")
+        if r.get("opeid") and not re.fullmatch(r"\d{8}", r["opeid"]):
+            report.error(where, f'opeid "{r["opeid"]}" should be 8 digits (keep leading zeros: format the column as text)')
+        for col in ("institution_state", "prison_state"):
+            if r.get(col) and r[col] not in STATE_NAMES:
+                report.error(where, f'{col} "{r[col]}" is not a two-letter U.S. state code')
+        if r.get("prison_state") != r.get("institution_state") and not r.get("notes"):
+            report.warn(where, "prison_state differs from institution_state; explain why in notes")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--final", action="store_true",
@@ -350,6 +405,7 @@ def main():
     report = Report()
     sources = check_sources(report, args.final)
     cited = check_programs(report, args.final, sources)
+    check_state_layers(report)
 
     srel = SOURCES.relative_to(ROOT)
     for sid, (line, s) in sources.items():

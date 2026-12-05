@@ -10,19 +10,122 @@
 <body>
 <main class="prose">
   <h1>Context and research</h1>
-  <p class="lede todo">[TODO: short framing paragraph. Present questions and evidence, not a policy position.]</p>
+  <p class="lede">Where computing education happens inside prisons depends on more than whether a college or
+  nonprofit wants to offer it. Devices, internet access, security rules, funding, and credentials all shape what is
+  possible. This page summarizes what our sources say about each, so readers can weigh the evidence themselves.</p>
+
+  <h2>Where programs are, compared with where people are</h2>
+  <p>The map can shade each state by two other datasets. One is the number of people in state prison at the end of
+  2023, from the Bureau of Justice Statistics. <a class="cite" href="sources.html#S24">[S24]</a> The other is the
+  number of colleges on the U.S. Department of Education's September 2026 list of approved Prison Education
+  Programs, the programs whose students can receive Pell Grants. <a class="cite" href="sources.html#S25">[S25]</a>
+  Texas held about 149,000 people in state prison and Vermont about 1,300, so a single program means very different
+  things in different states.</p>
+  <p>Some cautions apply when reading these together:</p>
+  <ul>
+    <li>Our records count programs we could document from public sources. A state with no marker may still have
+      programs.</li>
+    <li>The Department of Education's list does not say what subjects each college teaches, and the Department notes
+      that approved programs may not yet be operating. <a class="cite" href="sources.html#S25">[S25]</a></li>
+    <li>Many computing programs on the map are run by nonprofits and are not funded through Pell, so they would not
+      appear on that list at all. Tennessee, for example, has no college on the list, while a participant in a coding
+      program run by Persevere wrote in 2023 that she had joined its first cohort in the state four years earlier. <a class="cite" href="sources.html#S17">[S17]</a></li>
+    <li>The District of Columbia has no state prison system; the D.C. program on the map is at a jail.
+      <a class="cite" href="sources.html#S24">[S24]</a> <a class="cite" href="sources.html#S10">[S10]</a></li>
+  </ul>
+  <p><a href="map.html?shade=prisoners">Shade the map by prison population</a> ·
+    <a href="map.html?shade=peps">Shade by approved colleges</a></p>
 
   <h2>Access</h2>
-  <p class="todo">[TODO: what computing opportunities are documented, and what constraints shape them (e.g. internet access, device policies, transfer between facilities). Cite each claim.]</p>
+  <p>In a 2022 national survey of higher education in prison programs, Ithaka S+R found that most instruction was
+  still fully in person. Twenty-four percent of responding programs said their students had no access to a desktop,
+  laptop, or tablet for coursework. Desktops were the most common device (52 percent), followed by laptops
+  (31 percent) and tablets (26 percent). Sixty-six percent said no internet access was available to their students,
+  and 24 percent said students could reach only approved websites. Not every program responded, so these figures
+  describe the respondents. <a class="cite" href="sources.html#S21">[S21]</a></p>
+  <p>Program accounts show what these limits look like for computing in particular:</p>
+  <ul>
+    <li>At R.J. Donovan in California, students received laptops just before their introductory programming course
+      began. The prison did not allow Python to be installed. Two weeks before the final exam, all student laptops
+      were confiscated for security reasons. <a class="cite" href="sources.html#S04">[S04]</a></li>
+    <li>A student in a Tennessee coding program wrote in 2023 that her class used 32-bit computers running Windows 7
+      with no internet access, and that instruction was mostly over Google Meet with occasional in-person visits.
+      <a class="cite" href="sources.html#S17">[S17]</a></li>
+    <li>MIT's Brave Behind Bars course drew students from several facilities at once, with some students having
+      Wi-Fi and some not, and different security constraints at each facility.
+      <a class="cite" href="sources.html#S09">[S09]</a></li>
+  </ul>
 
   <h2>Credentials and pathways</h2>
-  <p class="todo">[TODO: what kinds of credentials these programs lead to, and how computing fits inside them.]</p>
+  <p>The map separates the type of program from the field of any credential it leads to, because the two often differ.
+  At R.J. Donovan, the programming course fulfilled the computing requirement of a sociology bachelor's degree,
+  the only bachelor's degree offered at that prison at the time.
+  <a class="cite" href="sources.html#S04">[S04]</a> Washington's community colleges list computing certificates,
+  such as computer programming and technical support, at specific prisons.
+  <a class="cite" href="sources.html#S16">[S16]</a> The nonprofit coding programs on the map, such as The Last Mile,
+  are recorded as courses without a credential because their sources describe none.
+  <a class="cite" href="sources.html#S07">[S07]</a> Persevere's programs, by contrast, are recorded as computing
+  certificates, because corrections departments describe graduates earning industry certifications such as full stack
+  developer; these are not college credentials. <a class="cite" href="sources.html#S32">[S32]</a>
+  <a class="cite" href="sources.html#S36">[S36]</a> Brave Behind Bars
+  lists Georgetown University, the Benjamin Franklin Institute of Technology, and Washington County Community
+  College as accreditation partners. <a class="cite" href="sources.html#S12">[S12]</a></p>
+  <p>Funding rules shape these pathways. To use Pell Grants, a Prison Education Program needs approval from the
+  state corrections department or other oversight entity, the college's accreditor, and the Department of
+  Education. <a class="cite" href="sources.html#S20">[S20]</a> The earlier Second Chance Pell experiment asked
+  colleges to enroll students only in programs leading to occupations they would not be legally barred from
+  entering because of licensing restrictions on formerly incarcerated people.
+  <a class="cite" href="sources.html#S19">[S19]</a> The <a href="map.html">map's summary panel</a> shows how the
+  documented programs split by type and credential field.</p>
 
   <h2>Teaching computing in constrained environments</h2>
-  <p class="todo">[TODO: what published computing education research says. Cite papers. Focus: BPI/LIFTED]</p>
+  <p>Published computing education research on prisons is small but growing.</p>
+  <ul>
+    <li><strong>Introductory programming without an interpreter.</strong> Hogan et al. describe a Python course for
+      26 students in fall 2022, taught at R.J. Donovan. <a class="cite" href="sources.html#S01">[S01]</a> Because students could not run code, the course emphasized
+      paper-based tracing and conceptual exercises, and exams were on paper. After student feedback, the instructors
+      moved from a strict no-collaboration policy to allowing collaboration on all assignments.
+      <a class="cite" href="sources.html#S04">[S04]</a></li>
+    <li><strong>Self-efficacy across several courses.</strong> A 2026 study of four classes measured programming
+      self-efficacy before and after. For the 36 students with paired data, the programming subscales rose
+      significantly; general self-efficacy did not. <a class="cite" href="sources.html#S13">[S13]</a> An earlier
+      analysis of the Brave Behind Bars course found higher average scores after the course among 37 participants,
+      but the difference was not statistically significant; the authors attribute this to the small sample.
+      <a class="cite" href="sources.html#S12">[S12]</a></li>
+    <li><strong>Correctional education generally.</strong> A 2013 RAND meta-analysis, not specific to computing,
+      found that people who took part in correctional education had 43 percent lower odds of returning to prison
+      and 13 percent higher odds of finding work after release. People taught with computer-assisted instruction
+      learned slightly more in reading and substantially more in math in the same time. The authors call for
+      stronger research designs in future studies. <a class="cite" href="sources.html#S22">[S22]</a></li>
+  </ul>
 
   <h2>Different perspectives</h2>
-  <p class="todo">[TODO: summarize the range of views stakeholders hold (e.g. on technology access, cost, outcomes measures), with sources for each. Keeps the site balanced.]</p>
+  <p>Our sources disagree, or emphasize different things, on several questions:</p>
+  <ul>
+    <li><strong>What the goal is.</strong> Researchers who taught CS1 in prison note that nonprofit coding programs
+      are heavily oriented toward post-release jobs in computing and have equipped individual prisons with computer
+      labs. They frame their own work as finding ways to teach in the great majority of facilities that lack them.
+      <a class="cite" href="sources.html#S04">[S04]</a> Program and government sources more often stress
+      employment and reduced reincarceration. <a class="cite" href="sources.html#S19">[S19]</a>
+      <a class="cite" href="sources.html#S22">[S22]</a></li>
+    <li><strong>Technology and security.</strong> Survey respondents were optimistic about adding devices within two
+      years but much less certain about internet access. <a class="cite" href="sources.html#S21">[S21]</a> Course
+      accounts describe security decisions that disrupted teaching, such as confiscating laptops before an exam or
+      declining, without explanation, to install Python. <a class="cite" href="sources.html#S04">[S04]</a></li>
+    <li><strong>How strong the evidence is.</strong> The Department of Education's 2015 fact sheet cites RAND
+      findings on reduced reincarceration and savings. <a class="cite" href="sources.html#S19">[S19]</a> The same report calls for stronger study designs,
+      and the computing-specific studies so far have small samples.
+      <a class="cite" href="sources.html#S22">[S22]</a> <a class="cite" href="sources.html#S12">[S12]</a></li>
+    <li><strong>Students' own accounts.</strong> A participant in a Tennessee coding program describes building
+      more than 50 applications and gaining job-hunting skills. She also reports that of the five people who started
+      with her, she was the only one still in the program: two were released, one was removed for disciplinary
+      reasons, and one decided coding was not for her. <a class="cite" href="sources.html#S17">[S17]</a></li>
+    <li><strong>Who pays.</strong> Pell eligibility ended in 1994 and returned in 2023, and the restored system
+      requires several approvals per program. <a class="cite" href="sources.html#S18">[S18]</a>
+      <a class="cite" href="sources.html#S20">[S20]</a> The Prison Policy Initiative, an advocacy organization, has
+      argued that the ban cut college access; Ithaka S+R notes that the approval rules are still changing.
+      <a class="cite" href="sources.html#S18">[S18]</a> <a class="cite" href="sources.html#S20">[S20]</a></li>
+  </ul>
 </main>
   <script src="js/site.js"></script>
 </body>
