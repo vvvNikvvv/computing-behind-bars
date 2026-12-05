@@ -17,8 +17,8 @@ Nik Virrey, nvirrey@ucsd.edu. This person will reply within 24 hours through Fri
 **Option 2 (run it locally):** you need Python 3 (`python3 --version` to check).
 
 ```bash
-git clone [TODO: repo URL]
-cd [TODO: repo folder name]
+git clone https://github.com/vvvNikvvv/computing-behind-bars.git
+cd computing-behind-bars
 python3 -m http.server 8000
 ```
 
@@ -82,9 +82,9 @@ The full resource list is on the live site at **Sources & Methodology** and in [
 
 ## Maintenance
 
-- **Last updated:** [TODO: date]
-- **Future updates:** [TODO: will the team keep updating this site? Who?]
-- **Contact:** [TODO: name, email]
+- **Last updated:** December 5, 2026
+- **Future updates:** This site was built for CSE 194 at UC San Diego in fall 2026. The team does not plan regular updates after the course. Corrections and missing programs can be sent to the contact below or opened as a GitHub issue.
+- **Contact:** Nik Virrey, nvirrey@ucsd.edu
 
 ## AI disclosure
 

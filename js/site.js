@@ -3,10 +3,10 @@
 
 const SITE = {
   title: "Computing Behind Bars",
-  lastUpdated: "November 10, 2026",          // TODO: update whenever data or content changes
-  updatePlan: "[TODO: plan for updating this site after the course]",
-  contactName: "[TODO: contact name]",
-  contactEmail: "[TODO: contact email]",
+  lastUpdated: "December 5, 2026",          // update whenever data or content changes
+  updatePlan: "This site was built for CSE 194 at UC San Diego in fall 2026. The team does not plan regular updates after the course, but corrections are welcome.",
+  contactName: "Nik Virrey",
+  contactEmail: "nvirrey@ucsd.edu",
   repoUrl: "https://github.com/vvvNikvvv/computing-behind-bars",
 };
 
