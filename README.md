@@ -86,6 +86,43 @@ The full resource list is on the live site at **Sources & Methodology** and in [
 - **Future updates:** This site was built for CSE 194 at UC San Diego in fall 2026. The team does not plan regular updates after the course. Corrections and missing programs can be sent to the contact below or opened as a GitHub issue.
 - **Contact:** Nik Virrey, nvirrey@ucsd.edu
 
+## Limitations
+
+The map shows **documented** computing education programs in U.S. prisons. It is not a complete count. A shorter version of this list appears on the live site under **Sources & Methodology**.
+
+**Gaps in coverage**
+
+- **Documented programs only.** A program is listed only if we found a public source for it. A state or facility with no marker may still have programs. We just couldn't verify one.
+- **Prisons not covered.** We did not systematically search federal prisons (Federal Bureau of Prisons), local jails, juvenile facilities, or immigration detention. Programs outside the U.S. are out of scope.
+- **Facilities often unnamed.** Many nonprofits don't say publicly which facilities they work in, so some of their sites are missing.
+- **Unverified records hidden.** 8 records are still `pending` and hidden by default. 9 are `historical` (the program existed at some point but may no longer run).
+
+**Biases in the sources**
+
+- **News-heavy sources.** About 30 of our 77 sources are news stories, and most of the rest are launch announcements, graduation stories, or program pages. Programs that get press coverage, or whose organizations publicize their work, are overrepresented.
+- **Thin evidence for some records.** A few rely on a single source, such as a funding request, a state program list with no course details, or Wikipedia. Each record links its sources so readers can judge them.
+- **Outcome figures unverified.** Numbers like employment or recidivism rates usually come from the programs themselves, and we did not check them independently.
+
+**How current the data is**
+
+- **One-time snapshot.** Every record was last checked on December 5, 2026. Programs start, pause, and end often, especially when funding or a corrections department's policy changes. The team does not plan regular updates after the course.
+- **Missing start years.** 48 of 73 records have no known start year. The History page chart shows only programs whose start year we could document, so it is not a complete timeline.
+- **Different years in the context layers.** State shading uses BJS prison counts from 2023 and the Department of Education's approved Prison Education Programs list from September 2026.
+
+**Assumptions we made**
+
+- **Program type is the most structured offering.** A facility's marker color reflects its most structured program (degree pathway, then certificate, then standalone course). A facility with one degree pathway and several short courses shows as a degree pathway.
+- **Credential field is judged separately.** It records whether the credential itself is in computing. A CS course that counts toward a sociology BA is a `Degree pathway` with a `Non-computing` credential.
+- **"Computing" is defined broadly.** We counted coding, web and software development, networking and IT (such as Cisco courses), and some computer literacy courses. Others may draw the line differently, especially for computer literacy.
+- **Approximate locations.** Markers sit at approximate facility locations.
+
+**Conclusions the map does not support**
+
+- **Don't read gaps as absence.** No marker in a state doesn't mean that state offers no computing education. For example, Texas has the largest state prison population and no documented program on our map, but that only means we found none publicly documented.
+- **Don't rank states.** Differences between states partly reflect how much each state, college, or nonprofit publishes, not only how much education happens.
+- **Don't infer scale or quality.** A marker shows that a program existed. It says nothing about how many students it serves, how often it runs, or how good it is.
+- **Don't read the shading as a count of computing programs.** The approved Prison Education Programs layer shows colleges approved for Pell in prison. It does not say what subjects they teach, and some approved programs aren't operating yet.
+- **Don't read the History chart as a growth curve.** Recent programs are easier to find online than older ones, so the chart overstates recent growth.
 ## AI disclosure
 
 AI tools (Claude, by Anthropic) were used to help write code and edit text for this project. All program data and sources were found and verified by the team. Copies of our AI conversations are in [TODO: location, e.g. `docs/ai-conversations/`].
