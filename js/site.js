@@ -3,7 +3,7 @@
 
 const SITE = {
   title: "Computing Behind Bars",
-  lastUpdated: "December 5, 2026",          // update whenever data or content changes
+  lastUpdated: "December 7, 2026",          // update whenever data or content changes
   updatePlan: "This site was built for CSE 194 at UC San Diego in fall 2026. The team does not plan regular updates after the course, but corrections are welcome.",
   contactName: "Nik Virrey",
   contactEmail: "nvirrey@ucsd.edu",
@@ -49,9 +49,9 @@ function renderChrome() {
     </section>
     <section>
       <h2>AI disclosure</h2>
-      <p>AI tools (Claude, by Anthropic) were used to help
-      write code and edit text for this site. All program data and sources were found and verified
-      by the project team.</p>
+      <p>We used AI tools (Claude, by Anthropic) to help write code, draft and edit text, and
+      search for candidate programs and sources. A team member checked every program record and
+      source against the original source before marking it verified.</p>
     </section>
     <p class="fine">This map lists documented programs only and is not a complete census.
     See <a href="sources.html">Sources &amp; Methodology</a>.

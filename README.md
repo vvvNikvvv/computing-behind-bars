@@ -82,7 +82,7 @@ The full resource list is on the live site at **Sources & Methodology** and in [
 
 ## Maintenance
 
-- **Last updated:** December 5, 2026
+- **Last updated:** December 7, 2026
 - **Future updates:** This site was built for CSE 194 at UC San Diego in fall 2026. The team does not plan regular updates after the course. Corrections and missing programs can be sent to the contact below or opened as a GitHub issue.
 - **Contact:** Nik Virrey, nvirrey@ucsd.edu
 
@@ -95,7 +95,7 @@ The map shows **documented** computing education programs in U.S. prisons. It is
 - **Documented programs only.** A program is listed only if we found a public source for it. A state or facility with no marker may still have programs. We just couldn't verify one.
 - **Prisons not covered.** We did not systematically search federal prisons (Federal Bureau of Prisons), local jails, juvenile facilities, or immigration detention. Programs outside the U.S. are out of scope.
 - **Facilities often unnamed.** Many nonprofits don't say publicly which facilities they work in, so some of their sites are missing.
-- **Unverified records hidden.** 8 records are still `pending` and hidden by default. 9 are `historical` (the program existed at some point but may no longer run).
+- **Historical records.** 9 records are `historical` (the program existed at some point but may no longer run). No records are still `pending`.
 
 **Biases in the sources**
 
@@ -105,7 +105,7 @@ The map shows **documented** computing education programs in U.S. prisons. It is
 
 **How current the data is**
 
-- **One-time snapshot.** Every record was last checked on December 5, 2026. Programs start, pause, and end often, especially when funding or a corrections department's policy changes. The team does not plan regular updates after the course.
+- **One-time snapshot.** Every record was last checked between December 5 and 7, 2026. Programs start, pause, and end often, especially when funding or a corrections department's policy changes. The team does not plan regular updates after the course.
 - **Missing start years.** 48 of 73 records have no known start year. The History page chart shows only programs whose start year we could document, so it is not a complete timeline.
 - **Different years in the context layers.** State shading uses BJS prison counts from 2023 and the Department of Education's approved Prison Education Programs list from September 2026.
 
@@ -123,9 +123,10 @@ The map shows **documented** computing education programs in U.S. prisons. It is
 - **Don't infer scale or quality.** A marker shows that a program existed. It says nothing about how many students it serves, how often it runs, or how good it is.
 - **Don't read the shading as a count of computing programs.** The approved Prison Education Programs layer shows colleges approved for Pell in prison. It does not say what subjects they teach, and some approved programs aren't operating yet.
 - **Don't read the History chart as a growth curve.** Recent programs are easier to find online than older ones, so the chart overstates recent growth.
+
 ## AI disclosure
 
-AI tools (Claude, by Anthropic) were used to help write code and edit text for this project. All program data and sources were found and verified by the team. Copies of our AI conversations are in [TODO: location, e.g. `docs/ai-conversations/`].
+We used AI tools (Claude, by Anthropic) to help write the site's code, draft and edit its text, and search for candidate programs and sources. Records that AI found were added as pending drafts. A team member then checked every program record and source against the original source before marking it verified or historical. We also used Claude to help draft our presentation script and slides. Copies of our AI conversations are included in our final project submission.
 
 ## Team
 
