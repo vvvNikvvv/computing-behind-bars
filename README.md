@@ -100,11 +100,11 @@ Zachary
 
 ## Before final submission
 
-- [ ] `python3 scripts/check_data.py --final` reports 0 errors
-- [ ] All `example` rows deleted from `data/programs.csv` and `data/sources.csv`
-- [ ] No `[TODO` left anywhere: run `grep -rn "TODO" --include=*.html --include=*.js --include=*.md .`
-- [ ] At least 10 sources in `data/sources.csv`
-- [ ] Contact, maintenance, and AI disclosure filled in, both here and in `js/site.js`
-- [ ] A teammate cloned the repo fresh and followed this README word for word
-- [ ] Live site checked in a private browser window, including on a phone
-- [ ] Instructor and TA invited as collaborators
+- [x] `python3 scripts/check_data.py --final` reports 0 errors
+- [x] All `example` rows deleted from `data/programs.csv` and `data/sources.csv`
+- [x] No `[TODO` left anywhere: run `grep -rn "TODO" --include=*.html --include=*.js --include=*.md .`
+- [x] At least 10 sources in `data/sources.csv`
+- [x] Contact, maintenance, and AI disclosure filled in, both here and in `js/site.js`
+- [x] A teammate cloned the repo fresh and followed this README word for word
+- [x] Live site checked in a private browser window, including on a phone
+- [x] Instructor and TA invited as collaborators
